@@ -38,7 +38,7 @@
       --radius-lg: 16px;
       --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
       --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
-      --shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 10px 10px -5px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 200px 25px -5px rgba(15, 23, 42, 0.1), 0 10px 10px -5px rgba(15, 23, 42, 0.04);
       --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
       --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
@@ -295,8 +295,42 @@
       gap: 12px;
     }
 
-    .card-actions .btn {
-      flex: 1;
+    /* Redesigned solid red button with hover effects */
+    .btn {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition);
+      text-align: center;
+      width: 100%;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .btn-primary {
+      background-color: var(--brand-crimson) !important;
+      color: #FFFFFF !important;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--brand-crimson-hover) !important;
+      color: #FFFFFF !important;
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--brand-cyan);
+      outline-offset: 2px;
     }
 
     /* Steps Checklist Style */
@@ -368,7 +402,7 @@
   <!-- Main Content Space -->
   <main class="main-container">
 
-    <!-- Section 1: Detailed Account Setup Instructions (Slide Deck Replacement - 4 Clean Cards) -->
+    <!-- Section 1: Detailed Account Setup Instructions (Slide Deck Replacement - 3 Clean Cards) -->
     <section id="setup-instructions" aria-labelledby="setup-heading">
       <div class="section-header">
         <div>
@@ -520,7 +554,7 @@
         `,
         accessNotes: "Use the login credentials: Username <strong>radnet</strong> / Password <strong>radnet</strong>.",
         primaryUrl: "https://weareradnet.com",
-        primaryLabel: "Launch HR Portal"
+        primaryLabel: "Launch WeAreRadNet"
       },
       {
         id: "adp-portal",
@@ -529,7 +563,7 @@
         description: "Access your pay statements, W-2 tax documents, direct deposit preferences, timecards, and general employee self-service records.",
         accessNotes: "Register with your RadNet registration code or sign in via signin.adp.com.",
         primaryUrl: "https://adpvantage.adp.com/",
-        primaryLabel: "Launch ADP Portal"
+        primaryLabel: "Launch ADP"
       },
       {
         id: "trakstar-learn",
@@ -538,7 +572,7 @@
         description: "Complete required clinical and corporate onboarding training courses, and track performance goals, feedback, and reviews.",
         accessNotes: "Training requirements will be sent to your radnet.com email.",
         primaryUrl: "https://radnet.learn.trakstar.com/",
-        primaryLabel: "Open Trakstar Login"
+        primaryLabel: "Launch Trakstar"
       },
       {
         id: "adaptive-security",
@@ -547,7 +581,8 @@
         description: "Complete mandatory clinical cybersecurity awareness training, phishing simulation tests, and HIPAA compliance training.",
         accessNotes: "Training requirements will be sent to your radnet.com email.",
         primaryUrl: "about:invalid#zPythonSafez",
-        primaryLabel: "Launch Adaptive Security"
+        primaryLabel: "", // empty label to signal no button
+        hasNoButton: true
       }
     ];
 
@@ -605,11 +640,13 @@
             ${sys.description ? `<p class="card-text">${sys.description}</p>` : ""}
             <div class="card-note"><strong>Note:</strong> ${sys.accessNotes}</div>
           </div>
-          <div class="card-actions">
-            <a href="${sys.primaryUrl}" target="_blank" rel="noopener" class="btn btn-primary" style="text-align: center; width: 100%;">
-              <span>Launch Portal &nearr;</span>
-            </a>
-          </div>
+          ${!sys.hasNoButton ? `
+            <div class="card-actions">
+              <a href="${sys.primaryUrl}" target="_blank" rel="noopener" class="btn btn-primary" style="text-align: center; width: 100%;">
+                <span>${sys.primaryLabel} &nearr;</span>
+              </a>
+            </div>
+          ` : ""}
         </article>
       `).join("");
     }
