@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RadNet IT Onboarding Hub | Zwanger-Pesiri Transition Page</title>
+  <style>
+    :root {
+      /* RadNet Brand Colors */
+      --brand-crimson: #881A1B;
+      --brand-crimson-hover: #6B1314;
+      --brand-crimson-light: #FFF1F1;
+      --brand-cyan: #0097CE;
+      --brand-cyan-hover: #0076A1;
+      --brand-cyan-light: #F0F9FD;
+
+      /* Neutrals */
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-subtle: #F1F5F9;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --ink: #0F172A;
+      --ink-secondary: #334155;
+      --muted: #64748B;
+
+      /* Status Flags */
+      --tbc-bg: #FFFBEB;
+      --tbc-text: #B45309;
+      --tbc-border: #FDE68A;
+      --ext-bg: #F0FDF4;
+      --ext-text: #166534;
+      --ext-border: #BBF7D0;
+
+      /* Design System */
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 10px 10px -5px rgba(15, 23, 42, 0.04);
+      --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font);
+      color: var(--ink);
+      background-color: var(--bg);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Primary Navigation Header */
+    .site-header {
+      background-color: var(--surface);
+      border-bottom: 4px solid var(--brand-crimson);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* Custom CSS Logo with words only (no circles) mimicking the text parts of RN_IT_red.png */
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      user-select: none;
+    }
+
+    .logo-text {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--brand-crimson);
+      line-height: 1;
+      font-family: Arial, sans-serif;
+      letter-spacing: -1.5px;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .logo-text span.it-badge {
+      font-size: 20px;
+      font-weight: 900;
+      font-style: italic;
+      color: var(--brand-crimson);
+      margin-left: 2px;
+      margin-top: -3px;
+    }
+
+    .main-nav {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nav-link {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+    }
+
+    .nav-link:hover {
+      background-color: var(--surface-subtle);
+      color: var(--brand-crimson);
+    }
+
+    /* Hero Banner - Highly Simplified and Clean */
+    .hero {
+      background: linear-gradient(135deg, #701415 0%, #881A1B 50%, #520F10 100%);
+      color: #FFFFFF;
+      position: relative;
+      border-bottom: 4px solid var(--brand-cyan);
+    }
+
+    .hero-inner {
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 56px 24px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(24px, 3.5vw, 32px);
+      font-weight: 600;
+      line-height: 1.25;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    /* Elegant standing out text per user instructions */
+    .highlight-brand {
+      font-size: 1.25em;
+      font-style: italic;
+      font-weight: 800;
+      color: #FFFFFF;
+      display: inline-block;
+      margin: 0 4px;
+    }
+
+    /* Main Container */
+    .main-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 48px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+    }
+
+    .section-header {
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      font-size: 15px;
+      color: var(--muted);
+      margin-top: 4px;
+      max-width: 800px;
+    }
+
+    /* Grids & Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .icon-wrapper {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .icon-wrapper.cyan {
+      background-color: var(--brand-cyan-light);
+      color: var(--brand-cyan-hover);
+    }
+
+    .icon-wrapper.crimson {
+      background-color: var(--brand-crimson-light);
+      color: var(--brand-crimson);
+    }
+
+    .card-step {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .card-text {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    .card-note {
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px dashed var(--border);
+      padding-top: 12px;
+      margin-top: 8px;
+    }
+
+    .card-note strong {
+      color: var(--ink-secondary);
+    }
+
+    .card-actions {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 12px;
+    }
+
+    .card-actions .btn {
+      flex: 1;
+    }
+
+    /* Steps Checklist Style */
+    .step-instructions-list {
+      list-style: none;
+      padding: 0;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-instructions-list li {
+      position: relative;
+      padding-left: 24px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+    }
+
+    .step-instructions-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--ext-text);
+      font-weight: bold;
+    }
+
+    /* Badge */
+    .badge-tbc {
+      background-color: var(--tbc-bg);
+      color: var(--tbc-text);
+      border: 1px solid var(--tbc-border);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      letter-spacing: 0.02em;
+    }
+  </style>
+<style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
+<body>
+
+  <!-- Primary Header Navigation -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-lockup">
+        <!-- Replicated pure CSS RadNet IT Logo without circles -->
+        <div class="logo-container">
+          <div class="logo-text">RadNet<span class="it-badge">IT</span></div>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Portal Navigation">
+        <a href="#setup-instructions" class="nav-link">Account Setup</a>
+        <a href="#external-systems" class="nav-link">New Employee Systems</a>
+        <a href="#support-help" class="nav-link">IT Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Welcoming Hero Banner -->
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <h1>Welcome<br><span class="highlight-brand">Zwanger-Pesiri Radiology</span><br>Team Members</h1>
+    </div>
+  </section>
+
+  <!-- Main Content Space -->
+  <main class="main-container">
+
+    <!-- Section 1: Detailed Account Setup Instructions (Slide Deck Replacement - 4 Clean Cards) -->
+    <section id="setup-instructions" aria-labelledby="setup-heading">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" id="setup-heading">Establishing Your RadNet User Account</h2>
+          <p class="section-desc">
+            Complete these steps to setup your new RadNet user account.
+          </p>
+        </div>
+      </div>
+
+      <div class="card-grid" id="instructions-grid">
+        <!-- Rendered by JavaScript -->
+      </div>
+    </section>
+
+    <!-- Section 2: Core Employee Systems -->
+    <section id="external-systems" aria-labelledby="systems-heading">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" id="systems-heading">New Employee Systems</h2>
+          <p class="section-desc">
+            Direct web portals for HR, payroll, training, and identity.
+          </p>
+        </div>
+      </div>
+
+      <div class="card-grid" id="systems-grid">
+        <!-- Rendered by JavaScript -->
+      </div>
+    </section>
+
+    <!-- Section 3: IT Support -->
+    <section id="support-help" aria-labelledby="support-heading">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" id="support-heading">IT Support</h2>
+          <p class="section-desc">
+            Guidelines on who to contact if you experience issues during your new user setup.
+          </p>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <!-- 1st Login Support Card -->
+        <article class="card">
+          <div class="card-body">
+            <div class="card-header-row">
+              <div class="icon-wrapper crimson" aria-hidden="true" style="font-weight: 900; font-size: 18px;">
+                <!-- Icon representing 1st -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M10 16V14H12V8H10V6H14V14H16V16H10Z" fill="currentColor"></path>
+                </svg>
+              </div>
+            </div>
+            <h3 class="card-title">1st Login Support</h3>
+            <p class="card-text">
+              For your very first login attempt, please contact our dedicated <strong>1st Login Support Team</strong>. They are standing by to guide you through your initial account activation and secure credential verification.
+            </p>
+            <div class="card-note"><strong>Primary Use:</strong> Initial Account Setup &amp; Activation Assistance</div>
+          </div>
+        </article>
+
+        <!-- IT Service Desk Card -->
+        <article class="card">
+          <div class="card-body">
+            <div class="card-header-row">
+              <div class="icon-wrapper crimson" aria-hidden="true">
+                <!-- Icon representing general help support -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+              </div>
+            </div>
+            <h3 class="card-title">RadNet IT Service Desk</h3>
+            <p class="card-text">
+              For subsequent login assistance, ongoing password resets, clinical hardware issues, or other general technical support after your initial account setup is complete.
+            </p>
+            <div class="card-note" style="border: none; padding-top: 0; margin-top: 0; font-size: 14px; color: var(--ink-secondary);">
+              <strong>Phone:</strong> 1-888-670-8838<br>
+              <strong>Email:</strong> webteam@radnet.com
+            </div>
+            <p class="card-text" style="font-size: 13px; color: var(--muted); margin-top: 8px; border-top: 1px dashed var(--border); padding-top: 8px;">
+              Once you have access to a RadNet computer, you will find a <strong>"Help" shortcut on your desktop</strong> that will take you directly to our IT Support Portal, which is the most efficient method for managing all service desk requests.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // 1. Data for Establishing User Account (4 Steps)
+    const SETUP_GUIDES = [
+      {
+        id: "ad-account",
+        stepNumber: "Step 01",
+        title: "RadNet Domain Credentials",
+        instructions: [
+          "Once created, RadNet domain credentials, username and password, will be sent to your Zwanger-Pesiri email account."
+        ]
+      },
+      {
+        id: "email-transition",
+        stepNumber: "Step 02",
+        title: "Your New @radnet.com Mailbox",
+        instructions: [
+          "Once you have your RadNet credentials login to your RadNet web mail."
+        ],
+        hasWebmailButton: true
+      },
+      {
+        id: "pwportal-step",
+        stepNumber: "Step 03",
+        title: "RadNet Password Reset Portal",
+        instructions: [
+          "Use our self-service tool to activate your account, register security questions, reset expired passwords, or unlock your account."
+        ],
+        hasPasswordPortalButton: true
+      },
+      {
+        id: "mfa-okta",
+        stepNumber: "Step 04",
+        title: "Multi-Factor Authentication (MFA) Setup via Duo",
+        instructions: [
+          "Download the free <a href=about:invalid#zPythonSafez target=\"_blank\" rel=\"noopener\" style=\"color: var(--brand-cyan-hover); font-weight: 700; text-decoration: underline;\">Duo Mobile App (iOS)</a> or <a href=about:invalid#zPythonSafez target=\"_blank\" rel=\"noopener\" style=\"color: var(--brand-cyan-hover); font-weight: 700; text-decoration: underline;\">Duo Mobile App (Android)</a> on your personal smartphone.",
+          "When prompted during your initial login, scan the Duo activation QR code on your computer screen using the Duo Mobile app.",
+          "Approve Duo push notifications to complete enrollment and securely verify your identity when signing in."
+        ]
+      }
+    ];
+
+    // 2. Data for Core Employee Systems (No Password Portal card here as it was moved above)
+    const EXTERNAL_SYSTEMS = [
+      {
+        id: "weareradnet-portal",
+        name: "RadNet HR Portal",
+        categoryLabel: "Intranet & Employee Resources",
+        description: `
+          URL: <a href="https://weareradnet.com" target="_blank" rel="noopener" style="color: var(--brand-cyan-hover); text-decoration: underline; font-weight: 600;">weareradnet.com</a><br>
+          Email: <a href="mailto:AskHR@radnet.com" style="color: var(--brand-cyan-hover); text-decoration: underline;">AskHR@radnet.com</a><br>
+          <br>
+          <strong>Benefits Team:</strong><br>
+          Email: <a href="mailto:HRBenefits@radnet.com" style="color: var(--brand-cyan-hover); text-decoration: underline;">HRBenefits@radnet.com</a><br>
+          Phone: (310) 445-2931
+        `,
+        accessNotes: "Use the login credentials: Username <strong>radnet</strong> / Password <strong>radnet</strong>.",
+        primaryUrl: "https://weareradnet.com",
+        primaryLabel: "Launch HR Portal"
+      },
+      {
+        id: "adp-portal",
+        name: "ADP Employee Portal",
+        categoryLabel: "Payroll & Benefits",
+        description: "Access your pay statements, W-2 tax documents, direct deposit preferences, timecards, and general employee self-service records.",
+        accessNotes: "Register with your RadNet registration code or sign in via signin.adp.com.",
+        primaryUrl: "https://adpvantage.adp.com/",
+        primaryLabel: "Launch ADP Portal"
+      },
+      {
+        id: "trakstar-learn",
+        name: "Trakstar Learn & Perform",
+        categoryLabel: "Learning & Appraisals",
+        description: "Complete required clinical and corporate onboarding training courses, and track performance goals, feedback, and reviews.",
+        accessNotes: "Training requirements will be sent to your radnet.com email.",
+        primaryUrl: "https://radnet.learn.trakstar.com/",
+        primaryLabel: "Open Trakstar Login"
+      },
+      {
+        id: "adaptive-security",
+        name: "Adaptive Security Training",
+        categoryLabel: "Compliance & Security",
+        description: "Complete mandatory clinical cybersecurity awareness training, phishing simulation tests, and HIPAA compliance training.",
+        accessNotes: "Training requirements will be sent to your radnet.com email.",
+        primaryUrl: "about:invalid#zPythonSafez",
+        primaryLabel: "Launch Adaptive Security"
+      }
+    ];
+
+    // Render Steps as smaller, clean boxes (Step 1, Step 2, Step 3, Step 4)
+    const instructionsGrid = document.getElementById("instructions-grid");
+
+    function renderInstructions() {
+      instructionsGrid.innerHTML = SETUP_GUIDES.map(guide => `
+        <article class="card">
+          <div class="card-body">
+            <div class="card-header-row">
+              <span class="badge-tbc" style="background-color: var(--brand-crimson); color: #FFFFFF; border: none; font-weight: bold;">Step ${guide.stepNumber.slice(-2)}</span>
+            </div>
+            <h3 class="card-title" style="margin-top: 12px;">${guide.title}</h3>
+            <ul class="step-instructions-list">
+              ${guide.instructions.map(inst => `<li>${inst}</li>`).join("")}
+            </ul>
+          </div>
+          ${guide.hasWebmailButton ? `
+            <div class="card-actions">
+              <a href="https://webmail.radnet.com/" target="_blank" rel="noopener" class="btn btn-primary" style="text-align: center; width: 100%;">
+                <span>Launch Webmail &nearr;</span>
+              </a>
+            </div>
+          ` : ""}
+          ${guide.hasPasswordPortalButton ? `
+            <div class="card-actions">
+              <a href="https://login.specopssoft.com/Authentication/Password/Start?domainName=radnet.com" target="_blank" rel="noopener" class="btn btn-primary" style="text-align: center; width: 100%;">
+                <span>Launch Password Portal &nearr;</span>
+              </a>
+            </div>
+          ` : ""}
+        </article>
+      `).join("");
+    }
+
+    // Render Systems Cards with only "Launch" button
+    const systemsGrid = document.getElementById("systems-grid");
+
+    function renderSystems() {
+      systemsGrid.innerHTML = EXTERNAL_SYSTEMS.map(sys => `
+        <article class="card">
+          <div class="card-body">
+            <div class="card-header-row">
+              <div class="icon-wrapper cyan" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                  <line x1="8" y1="21" x2="16" y2="21"></line>
+                  <line x1="12" y1="17" x2="12" y2="21"></line>
+                </svg>
+              </div>
+            </div>
+            <div class="card-step">${sys.categoryLabel}</div>
+            <h3 class="card-title">${sys.name}</h3>
+            ${sys.description ? `<p class="card-text">${sys.description}</p>` : ""}
+            <div class="card-note"><strong>Note:</strong> ${sys.accessNotes}</div>
+          </div>
+          <div class="card-actions">
+            <a href="${sys.primaryUrl}" target="_blank" rel="noopener" class="btn btn-primary" style="text-align: center; width: 100%;">
+              <span>Launch Portal &nearr;</span>
+            </a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // Initialize Page
+    renderInstructions();
+    renderSystems();
+  </script>
+</body>
+</html>
