@@ -66,14 +66,19 @@
       text-decoration: none;
     }
 
+    /* Sticky combined toolbar container */
+    .sticky-header-container {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow-sm);
+      border-bottom: 4px solid var(--brand-crimson);
+    }
+
     /* Primary Navigation Header */
     .site-header {
       background-color: var(--surface);
-      border-bottom: 4px solid var(--brand-crimson);
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      box-shadow: var(--shadow-sm);
+      border-bottom: 1px solid var(--border);
     }
 
     .header-inner {
@@ -167,6 +172,61 @@
       margin: 0 4px;
     }
 
+    /* Quick Launch Bar below Hero section */
+    .quick-launch-section {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+    }
+
+    .quick-launch-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .quick-launch-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .quick-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--bg);
+      color: var(--ink-secondary);
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      transition: var(--transition);
+    }
+
+    .quick-pill:hover {
+      background-color: var(--brand-crimson-light);
+      color: var(--brand-crimson);
+      border-color: rgba(136, 26, 27, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .pill-icon {
+      font-size: 14px;
+    }
+
     /* Main Container */
     .main-container {
       max-width: 1200px;
@@ -197,10 +257,10 @@
       max-width: 800px;
     }
 
-    /* Grids & Cards */
+    /* Grids & Cards with optimized minmax width to display 4 cards beautifully in a single row */
     .card-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 24px;
     }
 
@@ -214,6 +274,7 @@
       flex-direction: column;
       justify-content: space-between;
       transition: var(--transition);
+      height: 100%;
     }
 
     .card:hover {
@@ -311,7 +372,6 @@
       transition: var(--transition);
       text-align: center;
       width: 100%;
-      text-transform: uppercase;
       letter-spacing: 0.03em;
     }
 
@@ -374,23 +434,50 @@
 <style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
 <body>
 
-  <!-- Primary Header Navigation -->
-  <header class="site-header">
-    <div class="header-inner">
-      <div class="brand-lockup">
-        <!-- Replicated pure CSS RadNet IT Logo without circles -->
-        <div class="logo-container">
-          <div class="logo-text">RadNet<span class="it-badge">IT</span></div>
+  <!-- Sticky Combined Header & Quick Launch Bar Container -->
+  <div class="sticky-header-container">
+    <!-- Primary Header Navigation -->
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand-lockup">
+          <!-- Replicated pure CSS RadNet IT Logo without circles -->
+          <div class="logo-container">
+            <div class="logo-text">RadNet<span class="it-badge">IT</span></div>
+          </div>
+        </div>
+
+        <nav class="main-nav" aria-label="Portal Navigation">
+          <a href="#setup-instructions" class="nav-link">Account Setup</a>
+          <a href="#external-systems" class="nav-link">Onboarding Systems</a>
+          <a href="#support-help" class="nav-link">IT Support</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Quick Launch Bar sitting below the main header, also sticky -->
+    <section class="quick-launch-section" aria-label="Quick Portal Access">
+      <div class="quick-launch-container">
+        <span class="quick-launch-label">⚡ QUICK LAUNCH PORTALS:</span>
+        <div class="quick-pills">
+          <a href="https://weareradnet.com" target="_blank" rel="noopener" class="quick-pill">
+            <span class="pill-icon">💼</span> WeAreRadNet
+          </a>
+          <a href="https://adpvantage.adp.com/" target="_blank" rel="noopener" class="quick-pill">
+            <span class="pill-icon">💵</span> ADP
+          </a>
+          <a href="https://radnet.learn.trakstar.com/" target="_blank" rel="noopener" class="quick-pill">
+            <span class="pill-icon">🎓</span> Trakstar
+          </a>
+          <a href="https://login.specopssoft.com/Authentication/Password/Start?domainName=radnet.com" target="_blank" rel="noopener" class="quick-pill">
+            <span class="pill-icon">🔑</span> Password
+          </a>
+          <a href="https://webmail.radnet.com/" target="_blank" rel="noopener" class="quick-pill">
+            <span class="pill-icon">✉️</span> Webmail
+          </a>
         </div>
       </div>
-
-      <nav class="main-nav" aria-label="Portal Navigation">
-        <a href="#setup-instructions" class="nav-link">Account Setup</a>
-        <a href="#external-systems" class="nav-link">New Employee Systems</a>
-        <a href="#support-help" class="nav-link">IT Support</a>
-      </nav>
-    </div>
-  </header>
+    </section>
+  </div>
 
   <!-- Welcoming Hero Banner -->
   <section class="hero" id="top">
@@ -402,7 +489,7 @@
   <!-- Main Content Space -->
   <main class="main-container">
 
-    <!-- Section 1: Detailed Account Setup Instructions (Slide Deck Replacement - 3 Clean Cards) -->
+    <!-- Section 1: Detailed Account Setup Instructions (Slide Deck Replacement - 4 Clean Cards) -->
     <section id="setup-instructions" aria-labelledby="setup-heading">
       <div class="section-header">
         <div>
@@ -422,9 +509,9 @@
     <section id="external-systems" aria-labelledby="systems-heading">
       <div class="section-header">
         <div>
-          <h2 class="section-title" id="systems-heading">New Employee Systems</h2>
+          <h2 class="section-title" id="systems-heading">New Employee Onboarding Systems</h2>
           <p class="section-desc">
-            Direct web portals for HR, payroll, training, and identity.
+            Direct web portals for HR, payroll, and training.
           </p>
         </div>
       </div>
@@ -505,7 +592,7 @@
         stepNumber: "Step 01",
         title: "RadNet Domain Credentials",
         instructions: [
-          "Once created, RadNet domain credentials, username and password, will be sent to your Zwanger-Pesiri email account."
+          "Once created, your RadNet domain credentials, username and password, will be sent to your Zwanger-Pesiri email account."
         ]
       },
       {
@@ -531,10 +618,11 @@
         stepNumber: "Step 04",
         title: "Multi-Factor Authentication (MFA) Setup via Duo",
         instructions: [
-          "Download the free <a href=about:invalid#zPythonSafez target=\"_blank\" rel=\"noopener\" style=\"color: var(--brand-cyan-hover); font-weight: 700; text-decoration: underline;\">Duo Mobile App (iOS)</a> or <a href=about:invalid#zPythonSafez target=\"_blank\" rel=\"noopener\" style=\"color: var(--brand-cyan-hover); font-weight: 700; text-decoration: underline;\">Duo Mobile App (Android)</a> on your personal smartphone.",
-          "When prompted during your initial login, scan the Duo activation QR code on your computer screen using the Duo Mobile app.",
-          "Approve Duo push notifications to complete enrollment and securely verify your identity when signing in."
-        ]
+          "Download the free Duo Mobile app on your smartphone.",
+          "During initial login, scan the Duo activation QR code on your screen.",
+          "Approve Duo push notifications to complete enrollment."
+        ],
+        hasDuoButtons: true
       }
     ];
 
@@ -554,7 +642,7 @@
         `,
         accessNotes: "Use the login credentials: Username <strong>radnet</strong> / Password <strong>radnet</strong>.",
         primaryUrl: "https://weareradnet.com",
-        primaryLabel: "Launch WeAreRadNet"
+        primaryLabel: "WeAreRadNet"
       },
       {
         id: "adp-portal",
@@ -563,7 +651,7 @@
         description: "Access your pay statements, W-2 tax documents, direct deposit preferences, timecards, and general employee self-service records.",
         accessNotes: "Register with your RadNet registration code or sign in via signin.adp.com.",
         primaryUrl: "https://adpvantage.adp.com/",
-        primaryLabel: "Launch ADP"
+        primaryLabel: "ADP"
       },
       {
         id: "trakstar-learn",
@@ -572,17 +660,7 @@
         description: "Complete required clinical and corporate onboarding training courses, and track performance goals, feedback, and reviews.",
         accessNotes: "Training requirements will be sent to your radnet.com email.",
         primaryUrl: "https://radnet.learn.trakstar.com/",
-        primaryLabel: "Launch Trakstar"
-      },
-      {
-        id: "adaptive-security",
-        name: "Adaptive Security Training",
-        categoryLabel: "Compliance & Security",
-        description: "Complete mandatory clinical cybersecurity awareness training, phishing simulation tests, and HIPAA compliance training.",
-        accessNotes: "Training requirements will be sent to your radnet.com email.",
-        primaryUrl: "about:invalid#zPythonSafez",
-        primaryLabel: "", // empty label to signal no button
-        hasNoButton: true
+        primaryLabel: "Trakstar"
       }
     ];
 
@@ -604,14 +682,38 @@
           ${guide.hasWebmailButton ? `
             <div class="card-actions">
               <a href="https://webmail.radnet.com/" target="_blank" rel="noopener" class="btn btn-primary" style="text-align: center; width: 100%;">
-                <span>Launch Webmail &nearr;</span>
+                <span>Webmail &nearr;</span>
               </a>
             </div>
           ` : ""}
           ${guide.hasPasswordPortalButton ? `
             <div class="card-actions">
               <a href="https://login.specopssoft.com/Authentication/Password/Start?domainName=radnet.com" target="_blank" rel="noopener" class="btn btn-primary" style="text-align: center; width: 100%;">
-                <span>Launch Password Portal &nearr;</span>
+                <span>Password Portal &nearr;</span>
+              </a>
+            </div>
+          ` : ""}
+          ${guide.hasDuoButtons ? `
+            <div class="card-actions" style="display: flex; flex-direction: column; gap: 8px;">
+              <!-- App Store Badge -->
+              <a href="https://apps.apple.com/us/app/duo-mobile/id422663827" target="_blank" rel="noopener" class="btn" style="background-color: #000000 !important; color: #FFFFFF !important; display: inline-flex; align-items: center; justify-content: center; padding: 8px 16px; border-radius: 6px; text-transform: none; text-align: left; gap: 10px; width: 100%; height: 44px; box-shadow: var(--shadow-sm); line-height: 1.15;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink: 0;">
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 4.17c.66-.81 1.11-1.93.99-3.06-1 .04-2.21.67-2.93 1.49-.62.69-1.16 1.84-1.01 2.96 1.12.09 2.27-.57 2.95-1.39z"/>
+                </svg>
+                <div style="flex-grow: 1;">
+                  <span style="font-size: 9px; display: block; text-transform: uppercase; color: #A0AEC0; font-weight: 500;">Download on the</span>
+                  <span style="font-size: 14px; font-weight: 700; display: block; color: #FFFFFF;">App Store</span>
+                </div>
+              </a>
+              <!-- Google Play Badge -->
+              <a href="https://play.google.com/store/apps/details?id=com.duosecurity.duomobile&hl=en_US" target="_blank" rel="noopener" class="btn" style="background-color: #000000 !important; color: #FFFFFF !important; display: inline-flex; align-items: center; justify-content: center; padding: 8px 16px; border-radius: 6px; text-transform: none; text-align: left; gap: 10px; width: 100%; height: 44px; box-shadow: var(--shadow-sm); line-height: 1.15;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink: 0;">
+                  <path d="M5 3.25c-.28 0-.53.11-.72.29l10.97 11 3.5-3.5L5.29 3.42c-.09-.08-.19-.13-.29-.17zm11.69 11.72L5.28 20.58c.09-.04.2-.09.28-.17l13.44-7.75-2.31-2.31-4.7 4.63zM3.5 4.38v15.24c0 .32.13.62.34.84l8.34-8.34-8.34-8.34c-.21.22-.34.52-.34.84zM19.78 11.2l-3.34-1.92-1.91 1.91 1.91 1.91 3.34-1.92c.44-.25.44-.67 0-.91-.01-.01-.01-.01-.01-.01z"/>
+                </svg>
+                <div style="flex-grow: 1;">
+                  <span style="font-size: 9px; display: block; text-transform: uppercase; color: #A0AEC0; font-weight: 500;">Get it on</span>
+                  <span style="font-size: 14px; font-weight: 700; display: block; color: #FFFFFF;">Google Play</span>
+                </div>
               </a>
             </div>
           ` : ""}
