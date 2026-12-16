@@ -452,9 +452,50 @@
       border-radius: 99px;
       letter-spacing: 0.02em;
     }
+
+    /* Lock Screen Animations & Styles */
+    #lock-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #F8FAFC;
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    #lock-screen.unlocked {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
   </style>
 <style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
 <body>
+
+  <!-- RadNet Portal Lock Screen Overlay -->
+  <div id="lock-screen">
+    <div class="card" style="max-width: 280px; width: 100%; text-align: center; box-shadow: var(--shadow-lg); border-top: 4px solid var(--brand-crimson); padding: 24px 20px; display: flex; flex-direction: column; gap: 12px; transform: translateY(0); transition: transform 0.3s ease;">
+      <div class="logo-container" style="justify-content: center;">
+        <div class="logo-text" style="font-size: 28px;">RadNet<span class="it-badge" style="font-size: 18px;">IT</span></div>
+      </div>
+      <div>
+        <h2 style="font-size: 18px; font-weight: 800; color: var(--ink); margin-bottom: 0;">New User Welcome!</h2>
+      </div>
+      <form id="lock-form" style="display: flex; flex-direction: column; gap: 10px;" onsubmit="handleUnlock(event)">
+        <div style="position: relative; text-align: left;">
+          <input type="password" id="portal-passcode" placeholder="Enter passcode..." style="width: 100%; padding: 10px 14px; border-radius: 6px; border: 1px solid var(--border); font-family: inherit; font-size: 14px; outline: none; transition: var(--transition);" required autofocus>
+          <div id="error-message" style="color: var(--brand-crimson); font-size: 12px; font-weight: 600; margin-top: 4px; display: none; text-align: center;">❌ Incorrect passcode. Please try again.</div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 10px; font-size: 14px;">Enter</button>
+      </form>
+    </div>
+  </div>
 
   <!-- Sticky Combined Header & Quick Launch Bar Container -->
   <div class="sticky-header-container">
@@ -611,6 +652,43 @@
   </main>
 
   <script>
+    // Security Access verification
+    // Accept 'radnet' or 'radnet2025' case-insensitively
+    function checkPortalLock() {
+      const lockScreen = document.getElementById("lock-screen");
+      try {
+        if (sessionStorage.getItem("portal_unlocked") === "true") {
+          lockScreen.style.display = "none";
+        }
+      } catch (e) {
+        // Safe fallback if sessionStorage is blocked
+      }
+    }
+    checkPortalLock();
+
+    function handleUnlock(e) {
+      e.preventDefault();
+      const passcodeField = document.getElementById("portal-passcode");
+      const errMessage = document.getElementById("error-message");
+      const lockScreen = document.getElementById("lock-screen");
+      const inputVal = passcodeField.value.trim().toLowerCase();
+
+      if (inputVal === "radnet" || inputVal === "radnet2025") {
+        try {
+          sessionStorage.setItem("portal_unlocked", "true");
+        } catch (err) {}
+        
+        lockScreen.classList.add("unlocked");
+        setTimeout(() => {
+          lockScreen.style.display = "none";
+        }, 400);
+      } else {
+        errMessage.style.display = "block";
+        passcodeField.style.borderColor = "var(--brand-crimson)";
+        passcodeField.focus();
+      }
+    }
+
     // 1. Data for Establishing User Account (4 Steps)
     const SETUP_GUIDES = [
       {
