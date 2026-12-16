@@ -570,9 +570,12 @@
             </div>
             <h3 class="card-title">1st Login Support</h3>
             <p class="card-text">
-              For your very first login attempt, please contact our dedicated <strong>1st Login Support Team</strong>. They are standing by to guide you through your initial account activation and secure credential verification.
+              For your very first login attempt, please contact our dedicated <em>1st Login Support Team</em>. They are standing by to guide you through your initial account activation and secure credential verification.
             </p>
-            <div class="card-note"><strong>Primary Use:</strong> Initial Account Setup &amp; Activation Assistance</div>
+            <div class="card-note" style="border: none; padding-top: 0; margin-top: 0; font-size: 14px; color: var(--ink-secondary);">
+              <strong>Phone:</strong> (XXX) XXX-XXXX<br>
+              <strong>Email:</strong> 1stloginsupport@radnet.com
+            </div>
           </div>
         </article>
 
@@ -591,7 +594,7 @@
             </div>
             <h3 class="card-title">RadNet IT Service Desk</h3>
             <p class="card-text">
-              For subsequent login assistance, ongoing password resets, clinical hardware issues, or other general technical support after your initial account setup is complete.
+              After your 1st login, the RadNet IT Service is available 24X7 to assist with all of your IT support needs and questions.
             </p>
             <div class="card-note" style="border: none; padding-top: 0; margin-top: 0; font-size: 14px; color: var(--ink-secondary);">
               <strong>Phone:</strong> 1-888-670-8838<br>
@@ -623,7 +626,8 @@
         stepNumber: "Step 02",
         title: "Your New @radnet.com Mailbox",
         instructions: [
-          "Once you have your RadNet credentials login to your RadNet web mail."
+          "Once you have your RadNet credentials login to your RadNet web mail.",
+          "Setup your email by following the <a href=\"https://marty-buening.github.io/WebmailInstructions.pdf\" target=\"_blank\" rel=\"noopener\" style=\"color: var(--brand-crimson); font-weight: 700; text-decoration: underline;\">Webmail Instructions Guide</a>."
         ],
         hasWebmailButton: true
       },
@@ -632,7 +636,8 @@
         stepNumber: "Step 03",
         title: "RadNet Password Reset Portal",
         instructions: [
-          "Use our self-service tool to activate your account, register security questions, reset expired passwords, or unlock your account."
+          "Use our self-service tool to activate your account, register security questions, reset expired passwords, or unlock your account.",
+          "View instructions by following the <a href=\"https://marty-buening.github.io/PasswordPortalInstructions.pdf\" target=\"_blank\" rel=\"noopener\" style=\"color: var(--brand-crimson); font-weight: 700; text-decoration: underline;\">Password Reset Instructions Guide</a>."
         ],
         hasPasswordPortalButton: true
       },
@@ -662,7 +667,7 @@
           Email: <a href="mailto:HRBenefits@radnet.com" style="color: var(--brand-cyan-hover); text-decoration: underline;">HRBenefits@radnet.com</a><br>
           Phone: (310) 445-2931
         `,
-        accessNotes: "Use the login credentials: Username <strong>radnet</strong> / Password <strong>radnet</strong>.",
+        accessNotes: "Use the login credentials: Username <strong style=\"color: var(--brand-crimson);\">radnet</strong> / Password <strong style=\"color: var(--brand-crimson);\">radnet</strong>.",
         primaryUrl: "https://weareradnet.com",
         primaryLabel: "WeAreRadNet"
       },
@@ -671,7 +676,7 @@
         name: "ADP Employee Portal",
         categoryLabel: "Payroll & Benefits",
         description: "Access your pay statements, W-2 tax documents, direct deposit preferences, timecards, and general employee self-service records.",
-        accessNotes: "Register with your RadNet registration code or sign in via signin.adp.com.",
+        accessNotes: "",
         primaryUrl: "https://adpvantage.adp.com/",
         primaryLabel: "ADP"
       },
@@ -718,11 +723,11 @@
           ${guide.hasDuoButtons ? `
             <div class="card-actions" style="display: flex; flex-direction: row; gap: 8px;">
               <!-- App Store Badge -->
-              <a href="https://apps.apple.com/us/app/duo-mobile/id422663827" target="_blank" rel="noopener" class="btn btn-primary" style="text-align: center; width: 50%; font-size: 13px; padding: 10px 8px;">
+              <a href="https://apps.apple.com/us/app/duo-mobile/id422663827" target="_blank" rel="noopener" class="btn btn-primary" style="text-align: center; width: 50%; font-size: 11px; padding: 10px 4px; white-space: nowrap;">
                 <span>App Store &nearr;</span>
               </a>
               <!-- Google Play Badge -->
-              <a href="https://play.google.com/store/apps/details?id=com.duosecurity.duomobile&hl=en_US" target="_blank" rel="noopener" class="btn btn-primary" style="text-align: center; width: 50%; font-size: 13px; padding: 10px 8px;">
+              <a href="https://play.google.com/store/apps/details?id=com.duosecurity.duomobile&hl=en_US" target="_blank" rel="noopener" class="btn btn-primary" style="text-align: center; width: 50%; font-size: 11px; padding: 10px 4px; white-space: nowrap;">
                 <span>Google Play &nearr;</span>
               </a>
             </div>
@@ -750,7 +755,7 @@
             <div class="card-step">${sys.categoryLabel}</div>
             <h3 class="card-title">${sys.name}</h3>
             ${sys.description ? `<p class="card-text">${sys.description}</p>` : ""}
-            <div class="card-note"><strong>Note:</strong> ${sys.accessNotes}</div>
+            ${sys.accessNotes ? `<div class="card-note"><strong>Note:</strong> ${sys.accessNotes}</div>` : ""}
           </div>
           ${!sys.hasNoButton ? `
             <div class="card-actions">
